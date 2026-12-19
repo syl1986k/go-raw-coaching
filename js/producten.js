@@ -11,6 +11,10 @@
    - Bij 'maanden' zet je hoe lang het pakket duurt. De winkel rekent
      daarmee zelf de prijs per maand en het voordeel uit.
    - Laat de komma's aan het eind van elke regel staan.
+   - Eén pakket mag 'aanrader: true' hebben. Dat krijgt het label "Onze aanrader".
+   - Bij 'verschil' staat waarin dit pakket anders is dan de andere.
+   - Laat 'type' op 'coaching' staan. Verkoop je later ook iets anders, dan
+     krijgt dat een ander type. Vraag Claude om daar een eigen plek voor te maken.
    - Verander de id liever niet: die staat in de link van de pagina.
 
    EIGEN FOTO'S
@@ -46,19 +50,27 @@ window.PRODUCTEN = [
 
   {
     id: '1-maand',
+    type: 'coaching',
     naam: '1 maand',
     soort: 'Start',
     maanden: 1,
     prijs: 90,
-    kort: 'Kennismaken met coaching. Je krijgt een gymschema en een voedingsplan voor één maand.',
+    kort: 'Kennismaken met coaching. Eén gymschema en één voedingsplan voor de hele maand.',
+    verschil: [
+      ['Past bij je als', 'je eerst wilt ervaren hoe coaching werkt'],
+      ['Plan aanpassen', 'Nee, je houdt één plan']
+    ],
     uitleg: [
-      'Wil je eerst ervaren hoe coaching werkt? Begin dan met één maand. Je vertelt wat je doel is en krijgt een schema en een voedingsplan die daarbij passen.',
+      'Wil je eerst ervaren hoe coaching werkt? Begin dan met één maand. Je vertelt wat je doel is. Larry, onze AI-coach, maakt daar een opzet bij. Een mens kijkt je plan na voordat je het krijgt.',
       'Heb je onderweg een vraag over een oefening of een maaltijd? Stuur een bericht via WhatsApp.'
     ],
     specificaties: [
       ['Duur', '1 maand'],
+      ['Coach', 'Larry, een AI-coach'],
+      ['Controle', 'Een mens kijkt je plan na'],
       ['Training', 'Gymschema op maat'],
       ['Voeding', 'Voedingsplan op maat'],
+      ['Aanpassen', 'Nee, je houdt één plan'],
       ['Contact', 'Via WhatsApp']
     ],
     afbeeldingen: [
@@ -68,20 +80,27 @@ window.PRODUCTEN = [
 
   {
     id: '2-maanden',
+    type: 'coaching',
     naam: '2 maanden',
     soort: 'Doorpakken',
     maanden: 2,
     prijs: 150,
-    kort: 'Meer tijd om ritme te vinden. Na de eerste maand kan je plan worden aangepast.',
+    kort: 'Meer tijd om een ritme te vinden. Na de eerste maand kan je plan worden aangepast.',
+    verschil: [
+      ['Past bij je als', 'je tijd wilt om een ritme te vinden'],
+      ['Plan aanpassen', 'Kan één keer, na maand 1']
+    ],
     uitleg: [
-      'In twee maanden heb je tijd om te wennen aan je trainingen en je voeding.',
-      'Na de eerste maand kijken we samen wat goed gaat en wat anders mag. Je plan kan daarna worden aangepast.'
+      'In twee maanden heb je tijd om te wennen aan je trainingen en je voeding. Larry, onze AI-coach, maakt een opzet. Een mens kijkt je plan na voordat je het krijgt.',
+      'Na de eerste maand vertel je wat goed gaat en wat anders mag. Je plan kan daarna worden aangepast.'
     ],
     specificaties: [
       ['Duur', '2 maanden'],
+      ['Coach', 'Larry, een AI-coach'],
+      ['Controle', 'Een mens kijkt je plan na'],
       ['Training', 'Gymschema op maat'],
       ['Voeding', 'Voedingsplan op maat'],
-      ['Aanpassen', 'Kan elke maand'],
+      ['Aanpassen', 'Kan één keer, na maand 1'],
       ['Contact', 'Via WhatsApp']
     ],
     afbeeldingen: [
@@ -91,20 +110,28 @@ window.PRODUCTEN = [
 
   {
     id: '3-maanden',
+    type: 'coaching',
+    aanrader: true,
     naam: '3 maanden',
     soort: 'Volhouden',
     maanden: 3,
     prijs: 210,
     kort: 'De langste begeleiding en de laagste prijs per maand. Je plan kan elke maand mee veranderen.',
+    verschil: [
+      ['Past bij je als', 'je langer begeleiding wilt'],
+      ['Plan aanpassen', 'Kan twee keer, na maand 1 en 2']
+    ],
     uitleg: [
-      'Met drie maanden heb je de meeste tijd om aan je doel te werken.',
-      'Elke maand kijken we hoe het gaat. Je gymschema en voedingsplan kunnen dan mee veranderen.'
+      'Met drie maanden heb je de meeste tijd om aan je doel te werken. Larry, onze AI-coach, maakt een opzet. Een mens kijkt je plan na voordat je het krijgt.',
+      'Na maand 1 en na maand 2 vertel je hoe het gaat. Je gymschema en voedingsplan kunnen dan mee veranderen.'
     ],
     specificaties: [
       ['Duur', '3 maanden'],
+      ['Coach', 'Larry, een AI-coach'],
+      ['Controle', 'Een mens kijkt je plan na'],
       ['Training', 'Gymschema op maat'],
       ['Voeding', 'Voedingsplan op maat'],
-      ['Aanpassen', 'Kan elke maand'],
+      ['Aanpassen', 'Kan twee keer, na maand 1 en 2'],
       ['Contact', 'Via WhatsApp']
     ],
     afbeeldingen: [

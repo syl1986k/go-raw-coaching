@@ -1,7 +1,7 @@
 // Startpagina: pakketten en wat erin zit, gelezen uit producten.js.
 (function () {
   var N = window.WINKEL;
-  document.getElementById('kaarten').innerHTML = N.producten.map(function (p) {
+  document.getElementById('kaarten').innerHTML = N.pakketten.map(function (p) {
     return N.kaart(p);
   }).join('');
   document.getElementById('details').innerHTML = N.inhoud.map(function (d) {

@@ -24,7 +24,7 @@
     overzicht: function () {
       var p = gekozen;
       return {
-        regels: p ? [{ id: p.id, naam: p.naam + ' coaching', per: N.perMaand(p), bedrag: p.centen }] : [],
+        regels: p ? [{ id: p.id, naam: p.naam + (p.type === 'coaching' ? ' coaching' : ''), per: N.perMaand(p), bedrag: p.centen }] : [],
         aantal: p ? 1 : 0, totaal: p ? p.centen : 0
       };
     },

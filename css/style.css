@@ -146,6 +146,60 @@ h1 { margin: 0; font-family: var(--head); font-weight: 700; font-size: clamp(46p
 .specs dt { color: var(--muted); }
 .specs dd { margin: 0; overflow-wrap: anywhere; }
 
+/* Je coach */
+.coach { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 72px; align-items: center; }
+.coach-foto { margin: 0; }
+.coach-foto img { width: 100%; border-radius: 24px; background: #161618; }
+.coach-foto figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.coach-rol { margin: 12px 0 0; color: var(--accent); font-weight: 500; }
+.coach .lead { margin-top: 24px; max-width: 600px; }
+.coach-lijsten { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; margin: 36px 0 28px; }
+.coach h3, .contact-blok h3, .plan h3 { margin: 0 0 8px; font-family: var(--head); font-size: 22px; line-height: 1.2; }
+.coach ul, .contact-blok ul { list-style: none; margin: 0; padding: 0; color: #c9c9cf; }
+.coach li, .contact-blok li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.controle { margin: 0 0 28px; padding: 20px 24px; border: 1px solid #5a6a24; border-radius: 16px; background: #14160c; }
+.controle p { margin: 0; color: #c9c9cf; }
+.coach .actions { margin: 28px 0 16px; }
+
+/* Aanrader en het verschil tussen de pakketten */
+.card-aanrader { border-color: #7d9228; }
+.info .soort { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; }
+.aanrader { display: inline-block; padding: 4px 12px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 13px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.eyebrow .aanrader { margin-left: 8px; }
+.verschil { margin: 6px 0 0; font-size: 15px; }
+.verschil div { padding: 10px 0; border-top: 1px solid var(--line); }
+.verschil dt { color: var(--muted); font-size: 14px; }
+.verschil dd { margin: 0; }
+
+/* Voorbeeldplan */
+.plan { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; }
+.plan .paneel > p { margin: 0 0 12px; color: #c9c9cf; }
+.plan .paneel > p.muted { color: var(--muted); margin-bottom: 16px; }
+.plan h3 { font-size: 28px; }
+.voorbeeld-label { display: inline-block; margin-bottom: 16px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); font-size: 13px; color: #c9c9cf; }
+.schema { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-variant-numeric: tabular-nums; }
+.schema th, .schema td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-weight: 400; }
+.schema thead th { padding-top: 0; color: var(--muted); font-size: 14px; }
+.schema td { color: #c9c9cf; white-space: nowrap; }
+.schema th:last-child, .schema td:last-child { padding-right: 0; }
+.lees a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.lees a:hover { color: var(--accent); }
+
+/* Contactafspraken en vragen */
+.contact-blok { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 72px; align-items: start; }
+.contact-blok p { color: var(--muted); margin: 20px 0 0; }
+.contact-blok .specs { border-top: 1px solid var(--line); }
+.vragen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 32px 72px; align-items: start; }
+.vragen > div { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 8px 32px; }
+.vragen details + details { border-top: 1px solid var(--line); }
+.vragen summary { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; padding: 14px 0; cursor: pointer; list-style: none; font-family: var(--head); font-size: 20px; font-weight: 500; line-height: 1.3; }
+.vragen summary::-webkit-details-marker { display: none; }
+.vragen summary::after { content: ''; flex: none; width: 10px; height: 10px; margin: -5px 6px 0 0; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); transition: transform .2s; }
+.vragen details[open] summary::after { transform: rotate(-135deg); margin-top: 5px; }
+.vragen summary:hover { color: var(--accent); }
+.vragen details p { margin: 0 0 20px; max-width: 64ch; color: #c9c9cf; }
+.vragen a { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+
 /* Prijs per maand */
 .info .per-maand { min-height: 3.1em; font-size: 14px; }
 .koop .per-maand { margin: 0 0 24px; color: var(--muted); }
@@ -247,7 +301,9 @@ footer { border-top: 1px solid var(--line); background: var(--bg); color: #9a9aa
   .hero-beeld figcaption { right: 24px; }
   .lead { margin-top: 24px; font-size: 18px; }
   .actions { margin-top: 32px; }
-  .product, .afrekenen { grid-template-columns: minmax(0, 1fr); }
+  .product, .afrekenen, .coach, .plan, .contact-blok, .vragen { grid-template-columns: minmax(0, 1fr); }
+  .coach { gap: 32px; }
+  .coach-foto { max-width: 560px; }
   .galerij, .afrekenen aside { position: static; }
 }
 @media (max-width: 640px) {
@@ -268,6 +324,17 @@ footer { border-top: 1px solid var(--line); background: var(--bg); color: #9a9aa
   .koop h2 { font-size: 26px; }
   .tekst h2 { font-size: 25px; margin-top: 40px; }
   .actions > * { flex: 1 1 100%; }
+  .coach-lijsten { grid-template-columns: 1fr; }
+  .vragen > div { padding: 4px 20px; }
+  .vragen summary { font-size: 18px; }
+  /* Schema op telefoon: de oefening boven, de getallen eronder */
+  .schema th, .schema td { padding-right: 8px; }
+  .schema tbody tr { display: grid; grid-template-columns: 1fr 2fr 1.2fr; border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .schema tbody th { grid-column: 1 / -1; font-weight: 600; }
+  .schema tbody th, .schema tbody td { border: 0; padding: 2px 0; }
+  .schema thead tr { display: grid; grid-template-columns: 1fr 2fr 1.2fr; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .schema thead th { border: 0; padding: 0; }
+  .schema thead th:first-child { display: none; }
   .groot { border-radius: 20px; }
   footer { padding: 40px 24px 32px; }
 }
