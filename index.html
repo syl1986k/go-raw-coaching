@@ -3,135 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOCTA webshop</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>GO RAW Coaching | Training en voeding op maat</title>
+<meta name="description" content="Persoonlijke coaching met een gymschema, een voedingsplan op maat en contact via WhatsApp. Voor één, twee of drie maanden.">
+<!-- Proefwinkel: zoekmachines mogen deze pagina niet tonen. Haal deze regel weg als de winkel echt open gaat. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="afbeeldingen/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-pagina="start">
+<a class="spring" href="#inhoud">Naar de inhoud</a>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <div class="page">
-<header class="top">
-  <a href="#top" class="logo">NOCTA</a>
-  <nav>
-    <a href="#producten">Producten</a>
-    <a href="#waarom">Waarom Nocta</a>
-    <a href="#contact">Contact</a>
-    <button class="ghost" id="anim-toggle" type="button">Animatie: aan</button>
-    <button class="ghost strong" id="cart-open" type="button" aria-label="Open winkelmand">Mandje (<span id="cart-count">0</span>)</button>
-  </nav>
-</header>
+<header class="top" data-kop></header>
 
-<main>
+<main id="inhoud" tabindex="-1">
+<noscript><p class="typefout">Deze winkel heeft JavaScript nodig. Zet het aan in je browser en ververs de pagina.</p></noscript>
 <section id="top" class="hero">
-  <p class="eyebrow">Nieuwe collectie 2026</p>
-  <h1>Gemaakt voor<br>de nacht.</h1>
-  <p class="lead">Drie slimme producten met een rustig, donker ontwerp. Geluid, tijd en stilte, zonder gedoe.</p>
-  <div class="actions">
-    <a href="#producten" class="btn">Bekijk de producten</a>
-    <a href="#waarom" class="ghost link">Meer over Nocta</a>
+  <div class="hero-tekst">
+    <p class="eyebrow">Coaching via WhatsApp</p>
+    <h1>Train hard.<br>Eet goed.</h1>
+    <p class="lead">Persoonlijke coaching met een gymschema en een voedingsplan op maat. Kies één, twee of drie maanden.</p>
+    <div class="actions">
+      <a href="#pakketten" class="btn">Bekijk de pakketten</a>
+      <a href="#werkwijze" class="ghost link">Zo werkt het</a>
+    </div>
   </div>
+  <figure class="hero-beeld">
+    <img src="afbeeldingen/hero.webp" srcset="afbeeldingen/hero-klein.webp 900w, afbeeldingen/hero.webp 1700w" sizes="(max-width: 980px) 100vw, 60vw" width="1700" height="1500" fetchpriority="high" alt="Illustratie: een halter, een kettlebell en een groene appel op een donkere, spiegelende vloer">
+    <figcaption>Illustratie</figcaption>
+  </figure>
 </section>
 
-<section id="producten" class="block">
+<section id="pakketten" class="block">
   <div class="block-head">
-    <h2>Producten</h2>
-    <p>Gratis verzending vanaf € 100</p>
+    <h2>Kies je pakket</h2>
+    <p>Zelfde coaching, jij kiest hoe lang</p>
   </div>
-  <div class="cards">
-
-    <article class="card" data-id="pulse" data-name="Nocta Pulse" data-price="149">
-      <div class="art">
-        <svg viewBox="0 0 240 240" width="220" height="220" aria-hidden="true">
-          <rect x="60" y="40" width="120" height="170" rx="40" fill="#1c1c20" stroke="#d4ff3a" stroke-width="2"/>
-          <circle cx="120" cy="100" r="28" fill="none" stroke="#d4ff3a" stroke-width="2"/>
-          <circle cx="120" cy="100" r="10" fill="#d4ff3a"/>
-          <circle cx="120" cy="165" r="6" fill="#3a3a40"/><circle cx="96" cy="165" r="6" fill="#3a3a40"/><circle cx="144" cy="165" r="6" fill="#3a3a40"/>
-          <circle cx="108" cy="188" r="4" fill="#3a3a40"/><circle cx="132" cy="188" r="4" fill="#3a3a40"/>
-        </svg>
-      </div>
-      <div class="info">
-        <h3>Nocta Pulse</h3>
-        <p>Draadloze speaker met diepe bas en 20 uur speeltijd. Compact genoeg voor elke tafel.</p>
-        <div class="buy"><span class="price">€ 149</span><button class="btn add" type="button">In mandje</button></div>
-      </div>
-    </article>
-
-    <article class="card" data-id="orbit" data-name="Nocta Orbit" data-price="229">
-      <div class="art">
-        <svg viewBox="0 0 240 240" width="220" height="220" aria-hidden="true">
-          <rect x="92" y="10" width="56" height="50" rx="12" fill="#1c1c20" stroke="#3a3a40" stroke-width="2"/>
-          <rect x="92" y="180" width="56" height="50" rx="12" fill="#1c1c20" stroke="#3a3a40" stroke-width="2"/>
-          <circle cx="120" cy="120" r="64" fill="#1c1c20" stroke="#d4ff3a" stroke-width="2"/>
-          <circle cx="120" cy="120" r="50" fill="#0a0a0b"/>
-          <line x1="120" y1="120" x2="120" y2="84" stroke="#f2f2ee" stroke-width="4" stroke-linecap="round"/>
-          <line x1="120" y1="120" x2="146" y2="132" stroke="#d4ff3a" stroke-width="4" stroke-linecap="round"/>
-          <circle cx="120" cy="120" r="5" fill="#d4ff3a"/>
-        </svg>
-      </div>
-      <div class="info">
-        <h3>Nocta Orbit</h3>
-        <p>Slim horloge met helder scherm, slaapregistratie en een batterij die een week meegaat.</p>
-        <div class="buy"><span class="price">€ 229</span><button class="btn add" type="button">In mandje</button></div>
-      </div>
-    </article>
-
-    <article class="card" data-id="air" data-name="Nocta Air" data-price="119">
-      <div class="art">
-        <svg viewBox="0 0 240 240" width="220" height="220" aria-hidden="true">
-          <rect x="50" y="110" width="140" height="100" rx="36" fill="#1c1c20" stroke="#d4ff3a" stroke-width="2"/>
-          <line x1="50" y1="150" x2="190" y2="150" stroke="#3a3a40" stroke-width="2"/>
-          <circle cx="120" cy="180" r="6" fill="#d4ff3a"/>
-          <rect x="76" y="30" width="30" height="70" rx="15" fill="#f2f2ee"/>
-          <rect x="134" y="30" width="30" height="70" rx="15" fill="#f2f2ee"/>
-          <circle cx="91" cy="44" r="6" fill="#0a0a0b"/><circle cx="149" cy="44" r="6" fill="#0a0a0b"/>
-        </svg>
-      </div>
-      <div class="info">
-        <h3>Nocta Air</h3>
-        <p>Draadloze oordopjes met ruisonderdrukking en een oplaadcase voor 30 uur extra.</p>
-        <div class="buy"><span class="price">€ 119</span><button class="btn add" type="button">In mandje</button></div>
-      </div>
-    </article>
-
-  </div>
+  <!-- De kaarten komen vanzelf uit js/producten.js -->
+  <div class="cards" id="kaarten"></div>
 </section>
 
-<section id="waarom" class="block">
-  <h2>Waarom Nocta</h2>
-  <div class="reasons">
-    <div><p class="num">01</p><h3>2 jaar garantie</h3><p>Gaat er iets stuk, dan lossen we het op.</p></div>
-    <div><p class="num">02</p><h3>Snel in huis</h3><p>Voor 16:00 besteld, morgen bezorgd.</p></div>
-    <div><p class="num">03</p><h3>30 dagen proberen</h3><p>Past het niet? Stuur het gratis terug.</p></div>
+<section class="block" aria-labelledby="inhoud-kop">
+  <div class="block-head">
+    <h2 id="inhoud-kop">Dit zit in elk pakket</h2>
+    <p>De beelden zijn illustraties</p>
   </div>
+  <div class="details" id="details"></div>
+</section>
+
+<section id="werkwijze" class="block">
+  <div class="block-head">
+    <h2>Zo werkt het</h2>
+  </div>
+  <ol class="reasons stappen">
+    <li><h3>Kies je pakket</h3><p>Eén, twee of drie maanden. Je betaalt één keer voor de hele periode.</p></li>
+    <li><h3>Vertel over jezelf</h3><p>Via WhatsApp bespreken we je doel, je ervaring en wat je graag eet.</p></li>
+    <li><h3>Ga aan de slag</h3><p>Je krijgt je gymschema en voedingsplan. Bij een langer pakket kan je plan elke maand worden aangepast.</p></li>
+  </ol>
 </section>
 </main>
 
-<footer id="contact">
-  <span class="logo">NOCTA</span>
-  <span>[JOUW E-MAILADRES] · [JOUW BEDRIJFSNAAM] · KvK [NUMMER]</span>
-</footer>
+<footer data-voet></footer>
 </div>
 
-<div id="cart" class="cart" hidden>
-  <button class="cart-backdrop" id="cart-close-bg" type="button" aria-label="Sluit winkelmand"></button>
-  <aside class="cart-panel" aria-label="Winkelmand">
-    <div class="cart-head">
-      <h2>Winkelmand</h2>
-      <button class="ghost" id="cart-close" type="button">Sluiten</button>
-    </div>
-    <p id="cart-empty" class="muted">Je mandje is nog leeg.</p>
-    <div id="cart-lines"></div>
-    <div class="cart-foot">
-      <div class="total"><span>Totaal</span><strong id="cart-total">€ 0,00</strong></div>
-      <button class="btn" id="checkout" type="button">Afrekenen</button>
-      <p id="checkout-note" class="muted small" hidden>Dit is een voorbeeld. Hier koppel je later een betaaldienst (zoals Mollie of Stripe).</p>
-    </div>
-  </aside>
-</div>
-
+<script src="js/producten.js"></script>
+<script src="js/instellingen.js"></script>
+<script src="js/layout.js"></script>
 <script src="js/lines.js"></script>
 <script src="js/cart.js"></script>
+<script src="js/kaart.js"></script>
+<script src="js/start.js"></script>
 </body>
 </html>

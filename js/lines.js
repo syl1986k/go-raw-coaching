@@ -4,7 +4,11 @@
   if (!c) return;
   var ctx = c.getContext('2d');
   var toggle = document.getElementById('anim-toggle');
-  var on = true;
+  var KEY = 'goraw-animatie', bewaard = null, loopt = false;
+  try { bewaard = localStorage.getItem(KEY); } catch (e) {}
+  // Wie op het apparaat "minder beweging" heeft aangezet, begint met stilstaande lijnen.
+  var rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var on = bewaard ? bewaard === 'aan' : !rustig;
   var w = 0, h = 0, t = 0;
   var mx = 0, my = 0, tx = 0, ty = 0;
 
@@ -21,23 +25,35 @@
   resize();
   mx = tx = w / 2; my = ty = h / 2;
 
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', function () { resize(); if (!loopt) teken(); });
   window.addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; });
   window.addEventListener('touchmove', function (e) {
     if (e.touches[0]) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
   }, { passive: true });
 
+  function knop() {
+    if (toggle) toggle.textContent = 'Animatie: ' + (on ? 'aan' : 'uit');
+  }
   if (toggle) toggle.addEventListener('click', function () {
     on = !on;
-    toggle.textContent = 'Animatie: ' + (on ? 'aan' : 'uit');
+    try { localStorage.setItem(KEY, on ? 'aan' : 'uit'); } catch (e) {}
+    knop();
+    if (on && !loopt) frame();
   });
+  knop();
 
+  // Staat de animatie uit, dan stopt het rekenwerk helemaal.
   function frame() {
-    if (on) {
-      t += 16;
-      mx += (tx - mx) * 0.08;
-      my += (ty - my) * 0.08;
-    }
+    loopt = on;
+    if (!on) return;
+    t += 16;
+    mx += (tx - mx) * 0.08;
+    my += (ty - my) * 0.08;
+    teken();
+    requestAnimationFrame(frame);
+  }
+
+  function teken() {
     ctx.clearRect(0, 0, w, h);
     for (var i = 0; i < N; i++) {
       var base = h * (0.03 + 0.94 * i / (N - 1));
@@ -66,7 +82,7 @@
         ctx.stroke();
       }
     }
-    requestAnimationFrame(frame);
   }
+  teken();
   frame();
 })();

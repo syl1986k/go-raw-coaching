@@ -1,20 +1,36 @@
-# NOCTA webshop: lees mij
+# GO RAW Coaching: przeczytaj mnie
 
-## Bekijken
-Dubbelklik op `index.html`. De site opent in je browser.
+## Jak otworzyć sklep
+Kliknij dwa razy `index.html`. Sklep otworzy się w przeglądarce. Nic nie jest w internecie.
 
-## Wat werkt al
-- Donker ontwerp met lijnen die je muis volgen (aan/uit-knop bovenin).
-- 3 voorbeeldproducten met winkelmandje (aantallen, totaal, blijft bewaard).
+Linie w tle się nie ruszają? Kliknij u góry **Animatie: uit**.
 
-## Wat nog moet (geef deze opdrachten aan Claude in Orca)
-1. "Vervang de 3 voorbeeldproducten door mijn eigen producten, met mijn prijzen en teksten."
-2. "Maak productfoto's mogelijk in plaats van de getekende plaatjes."
-3. "Maak voor elk product een eigen pagina met meer uitleg en meerdere foto's."
-4. "Koppel afrekenen aan Mollie (of Stripe) zodat klanten kunnen betalen." Daar heb je een eigen account voor nodig.
-5. "Zet de site online" (bijvoorbeeld via Netlify of Cloudflare Pages) en koppel een eigen domeinnaam.
-6. "Voeg pagina's toe voor verzending, retour, privacy en algemene voorwaarden." Die zijn verplicht voor een echte webshop.
-7. "Vul mijn bedrijfsgegevens in" bij de voet van de pagina (nu staan er [HAAKJES]).
+## Co działa
+- Strona główna, osobna strona każdego pakietu i koszyk. W koszyku jest zawsze jeden pakiet, wybór innego go zastępuje.
+- Zamówienie ze sprawdzaniem pól i potwierdzenie na końcu.
+- To **zamówienie próbne**: nikt nic nie płaci, a dane klienta nie są zapisywane.
 
-## Let op
-Er is nog geen server. Het mandje onthoudt alleen iets op jouw eigen computer.
+## Co gdzie zmienić
+Otwórz plik w edytorze tekstu, zmień tekst, zapisz i odśwież stronę.
+
+| Co | Gdzie |
+|---|---|
+| Pakiety, ceny, opisy, zdjęcia | `js/producten.js` |
+| Dane firmy i numer WhatsApp | `js/instellingen.js` |
+| Duży napis i trzy kroki na stronie głównej | `index.html` |
+| Start i rezygnacja | `starten-en-stoppen.html` |
+| Kontakt, prywatność, regulamin | `contact.html`, `privacy.html`, `voorwaarden.html` |
+| Kolory | góra pliku `css/style.css` |
+
+Cenę za miesiąc i oszczędność sklep liczy sam.
+
+## Czego brakuje do prawdziwej sprzedaży
+1. Dane firmy i numer WhatsApp.
+2. Twoje zasady: kiedy zaczyna się coaching, jak szybko odpisujesz, co po ostatnim miesiącu, kiedy zwracasz pieniądze.
+3. Regulamin i prywatność sprawdzone przez prawnika, także zasady dla danych o zdrowiu.
+4. Sprawdzenie, czy wolno używać nazwy GO RAW Coaching.
+5. Konto do płatności, np. Mollie lub Stripe. Nie wpisuj haseł ani kluczy na czacie ani w tych plikach.
+6. Sposób odbierania zamówień, adres strony i miejsce w internecie. Wtedy trzeba też usunąć `noindex` z każdej strony.
+
+## Stary sklep z elektroniką
+Leży cały w folderze `oude-versie-elektronica`. Otwórz w nim `index.html`.

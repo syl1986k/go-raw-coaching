@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afrekenen (proef) | GO RAW Coaching</title>
+<meta name="description" content="Plaats een proefbestelling bij GO RAW Coaching. Er wordt niets betaald of verstuurd.">
+<!-- Proefwinkel: zoekmachines mogen deze pagina niet tonen. Haal deze regel weg als de winkel echt open gaat. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="afbeeldingen/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="afrekenen" class="rustig">
+<a class="spring" href="#inhoud">Naar de inhoud</a>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="page">
+<header class="top" data-kop></header>
+
+<main id="inhoud" tabindex="-1">
+<noscript><p class="typefout">Deze winkel heeft JavaScript nodig. Zet het aan in je browser en ververs de pagina.</p></noscript>
+<div class="block">
+  <h1 class="paginakop">Afrekenen</h1>
+  <div class="proef" role="note">
+    <strong>Dit is een proefbestelling.</strong>
+    <p>Je betaalt niets en er wordt niets verstuurd. Je gegevens worden nergens bewaard. Vul gerust verzonnen gegevens in.</p>
+  </div>
+
+  <div id="leeg" class="melding-blok" hidden>
+    <h2>Je mandje is leeg</h2>
+    <p>Kies eerst een pakket, dan kun je hier verder.</p>
+    <a class="btn" href="index.html#pakketten">Bekijk de pakketten</a>
+  </div>
+
+  <div id="afreken-inhoud" class="afrekenen" hidden>
+    <form id="bestelform" class="paneel" novalidate>
+      <p id="foutblok" class="foutblok" role="alert" hidden></p>
+      <fieldset>
+        <legend>Jouw gegevens</legend>
+        <div class="velden">
+          <div class="veld "><label for="voornaam">Voornaam</label><input id="voornaam" type="text" autocomplete="given-name" ></div>
+          <div class="veld "><label for="achternaam">Achternaam</label><input id="achternaam" type="text" autocomplete="family-name" ></div>
+          <div class="veld breed"><label for="email">E-mailadres</label><input id="email" type="email" autocomplete="email" ></div>
+          <div class="veld breed"><label for="telefoon">WhatsApp-nummer, voor het contact met je coach</label><input id="telefoon" type="tel" autocomplete="tel" ></div>
+        </div>
+      </fieldset>
+      <div class="veld vink"><input id="akkoord" type="checkbox"><label for="akkoord">Ik weet dat dit een proefbestelling is en dat er geen coaching start.</label></div>
+      <button class="btn vol" type="submit">Proefbestelling plaatsen</button>
+      <p class="muted small">Betalen is nog niet gekoppeld. We vragen daarom geen betaalgegevens. Vul hier ook geen informatie over je gezondheid in.</p>
+    </form>
+    <aside class="paneel" aria-labelledby="overzicht-kop">
+      <div class="paneel-kop"><h2 id="overzicht-kop">Je bestelling</h2><button class="ghost" id="wijzig" type="button">Wijzigen</button></div>
+      <div id="overzicht"></div>
+    </aside>
+  </div>
+</div>
+</main>
+
+<footer data-voet></footer>
+</div>
+
+<script src="js/producten.js"></script>
+<script src="js/instellingen.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/lines.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/afrekenen.js"></script>
+</body>
+</html>
