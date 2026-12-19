@@ -1,0 +1,89 @@
+/* NOCTA - donkere webshop. Kleuren staan bovenaan, pas ze hier aan. */
+:root {
+  --bg: #0a0a0b;
+  --panel: #131316;
+  --line: #26262b;
+  --border: #3a3a40;
+  --text: #f2f2ee;
+  --muted: #a6a6ae;
+  --accent: #d4ff3a;
+  --head: 'Space Grotesk', sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; overflow-x: hidden; }
+a { color: var(--muted); text-decoration: none; }
+a:hover { color: var(--text); }
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.page { position: relative; z-index: 1; }
+
+.top { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 24px 48px; }
+.top nav { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; font-size: 15px; }
+.logo { font-family: var(--head); font-weight: 700; font-size: 24px; letter-spacing: .2em; color: var(--text); }
+
+.btn { background: var(--accent); color: var(--bg); border: 0; border-radius: 999px; padding: 12px 24px; min-height: 44px; font-weight: 600; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; transition: background .2s, transform .2s; }
+.btn:hover { background: var(--text); color: var(--bg); transform: scale(1.03); }
+.ghost { background: transparent; border: 1px solid var(--border); color: #c9c9cf; border-radius: 999px; padding: 10px 16px; min-height: 44px; font-size: 13px; display: inline-flex; align-items: center; }
+.ghost.strong { color: var(--text); font-size: 14px; font-weight: 600; padding: 10px 20px; }
+.ghost.link { font-size: 15px; padding: 16px 32px; color: var(--text); }
+.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+.hero { padding: 120px 48px 140px; max-width: 1240px; margin: 0 auto; }
+.eyebrow { margin: 0 0 24px; font-size: 14px; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0; font-family: var(--head); font-weight: 700; font-size: clamp(52px, 10vw, 132px); line-height: .95; letter-spacing: -.03em; }
+.lead { margin: 32px 0 0; max-width: 560px; font-size: 19px; line-height: 1.55; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px; }
+.actions .btn { padding: 16px 32px; }
+
+.block { padding: 40px 48px 120px; max-width: 1344px; margin: 0 auto; }
+.block h2 { margin: 0; font-family: var(--head); font-size: 48px; letter-spacing: -.02em; }
+.block-head { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; }
+.block-head p { margin: 0; color: var(--muted); }
+
+.cards { display: flex; flex-wrap: wrap; gap: 24px; }
+.card { flex: 1 1 300px; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; transition: transform .35s ease, border-color .35s ease; }
+.card:hover { transform: translateY(-8px); border-color: var(--accent); }
+.art { height: 320px; background: radial-gradient(circle at 50% 45%, #2a2f12 0%, var(--panel) 70%); display: flex; align-items: center; justify-content: center; }
+.info { padding: 28px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.info h3 { margin: 0; font-family: var(--head); font-size: 26px; }
+.info p { margin: 0; color: var(--muted); line-height: 1.5; font-size: 15px; }
+.buy { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 16px; }
+.price { font-family: var(--head); font-size: 28px; font-weight: 700; }
+
+#waarom h2 { margin-bottom: 48px; }
+.reasons { display: flex; flex-wrap: wrap; gap: 24px; }
+.reasons > div { flex: 1 1 260px; min-width: 0; border-top: 1px solid var(--border); padding-top: 24px; }
+.reasons .num { margin: 0 0 8px; color: var(--accent); font-family: var(--head); font-size: 14px; letter-spacing: .2em; }
+.reasons h3 { margin: 0 0 8px; font-family: var(--head); font-size: 22px; }
+.reasons p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 15px; }
+
+footer { border-top: 1px solid var(--line); padding: 48px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; background: var(--bg); color: #9a9aa2; font-size: 14px; }
+
+.cart[hidden], [hidden] { display: none !important; }
+.cart { position: fixed; inset: 0; z-index: 10; }
+.cart-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: rgba(0,0,0,.65); }
+.cart-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: var(--panel); border-left: 1px solid var(--line); padding: 32px; display: flex; flex-direction: column; gap: 24px; overflow-y: auto; }
+.cart-head { display: flex; align-items: center; justify-content: space-between; }
+.cart-head h2 { margin: 0; font-family: var(--head); font-size: 28px; }
+.cart-line { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 16px; }
+.cart-line .name { font-family: var(--head); font-size: 18px; font-weight: 700; }
+.cart-line .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.qty { display: flex; align-items: center; gap: 8px; }
+.qty button { width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 18px; }
+.cart-foot { margin-top: auto; display: flex; flex-direction: column; gap: 16px; }
+.total { display: flex; justify-content: space-between; font-size: 18px; }
+.total strong { font-family: var(--head); font-size: 24px; }
+.cart-foot .btn { padding: 16px; font-size: 16px; }
+.muted { margin: 0; color: var(--muted); }
+.small { font-size: 13px; line-height: 1.5; }
+
+@media (max-width: 640px) {
+  .top, footer { padding: 20px 24px; }
+  .hero, .block { padding-left: 24px; padding-right: 24px; }
+  .hero { padding-top: 64px; padding-bottom: 80px; }
+  .block { padding-bottom: 80px; }
+  .block h2 { font-size: 36px; }
+}
